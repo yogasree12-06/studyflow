@@ -3,7 +3,7 @@
    Full frontend logic with localStorage support
    ═══════════════════════════════════════════════ */
 
-const API = 'http://localhost:5000/api'; // Change to your backend URL
+const API = 'https://project-backend-yscu.onrender.com'; // Change to your backend URL
 
 /* ── STATE ── */
 let state = {
