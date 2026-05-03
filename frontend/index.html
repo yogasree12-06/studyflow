@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>StudyFlow – Student Planner</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <div class="brand-icon">S</div>
+    <span>StudyFlow</span>
+  </div>
+  <nav class="sidebar-nav">
+    <a href="#" class="nav-item active" data-page="dashboard">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      Dashboard
+    </a>
+    <a href="#" class="nav-item" data-page="timetable">
+      <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      Timetable
+    </a>
+    <a href="#" class="nav-item" data-page="tasks">
+      <svg viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+      Tasks
+    </a>
+    <a href="#" class="nav-item" data-page="subjects">
+      <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+      Subjects
+    </a>
+    <a href="#" class="nav-item" data-page="progress">
+      <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+      Progress
+    </a>
+  </nav>
+  <div class="sidebar-footer">
+    <div class="user-avatar">ST</div>
+    <div>
+      <p class="user-name">Student</p>
+      <p class="user-role">Grade 11</p>
+    </div>
+  </div>
+</aside>
+
+<!-- MAIN CONTENT -->
+<main class="main">
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <button class="menu-btn" id="menuBtn">
+      <svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <div class="topbar-right">
+      <span class="today-badge" id="todayDate"></span>
+      <button class="add-btn" id="openAddModal">+ Add Session</button>
+    </div>
+  </header>
+
+  <!-- PAGES -->
+
+  <!-- DASHBOARD -->
+  <section class="page active" id="page-dashboard">
+    <div class="page-header">
+      <h1>Good morning! 👋</h1>
+      <p class="subtitle">Here's your study overview for today.</p>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <p class="stat-label">Today's Sessions</p>
+        <p class="stat-num" id="stat-today">0</p>
+      </div>
+      <div class="stat-card">
+        <p class="stat-label">Total Tasks</p>
+        <p class="stat-num" id="stat-tasks">0</p>
+      </div>
+      <div class="stat-card">
+        <p class="stat-label">Completed</p>
+        <p class="stat-num" id="stat-done">0</p>
+      </div>
+      <div class="stat-card">
+        <p class="stat-label">Subjects</p>
+        <p class="stat-num" id="stat-subjects">0</p>
+      </div>
+    </div>
+
+    <div class="dashboard-grid">
+      <div class="card">
+        <h2 class="card-title">Today's Schedule</h2>
+        <div id="today-schedule" class="session-list"></div>
+      </div>
+      <div class="card">
+        <h2 class="card-title">Pending Tasks</h2>
+        <div id="pending-tasks" class="task-list-mini"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIMETABLE -->
+  <section class="page" id="page-timetable">
+    <div class="page-header">
+      <h1>Weekly Timetable</h1>
+      <p class="subtitle">Manage your class and study sessions.</p>
+    </div>
+    <div class="timetable-wrap">
+      <div class="timetable-grid" id="timetableGrid"></div>
+    </div>
+  </section>
+
+  <!-- TASKS -->
+  <section class="page" id="page-tasks">
+    <div class="page-header">
+      <h1>Tasks & Assignments</h1>
+      <p class="subtitle">Track homework, exams, and assignments.</p>
+    </div>
+    <div class="task-controls">
+      <input type="text" id="taskInput" placeholder="Add a new task..." class="task-field"/>
+      <select id="taskSubject" class="task-select"></select>
+      <input type="date" id="taskDue" class="task-date"/>
+      <button class="add-task-btn" id="addTaskBtn">Add</button>
+    </div>
+    <div class="filter-row">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="pending">Pending</button>
+      <button class="filter-btn" data-filter="done">Done</button>
+    </div>
+    <div id="taskList" class="task-list"></div>
+  </section>
+
+  <!-- SUBJECTS -->
+  <section class="page" id="page-subjects">
+    <div class="page-header">
+      <h1>My Subjects</h1>
+      <p class="subtitle">Add and manage subjects with colors.</p>
+    </div>
+    <div class="subject-add-row">
+      <input type="text" id="subjectName" placeholder="Subject name..." class="task-field"/>
+      <input type="color" id="subjectColor" value="#6366f1" class="color-pick"/>
+      <button class="add-task-btn" id="addSubjectBtn">Add Subject</button>
+    </div>
+    <div id="subjectGrid" class="subject-grid"></div>
+  </section>
+
+  <!-- PROGRESS -->
+  <section class="page" id="page-progress">
+    <div class="page-header">
+      <h1>Progress Tracker</h1>
+      <p class="subtitle">Visualize your study activity by subject.</p>
+    </div>
+    <div id="progressBars" class="progress-section"></div>
+    <div class="card" style="margin-top:1.5rem">
+      <h2 class="card-title">Weekly Activity</h2>
+      <div id="weeklyChart" class="weekly-chart"></div>
+    </div>
+  </section>
+
+</main>
+
+<!-- MODAL: Add Session -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>Add Study Session</h2>
+      <button class="close-btn" id="closeModal">✕</button>
+    </div>
+    <div class="modal-body">
+      <label>Subject</label>
+      <select id="modalSubject" class="modal-input"></select>
+      <label>Day</label>
+      <select id="modalDay" class="modal-input">
+        <option>Monday</option><option>Tuesday</option><option>Wednesday</option>
+        <option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option>
+      </select>
+      <label>Start Time</label>
+      <input type="time" id="modalStart" class="modal-input" value="09:00"/>
+      <label>End Time</label>
+      <input type="time" id="modalEnd" class="modal-input" value="10:00"/>
+      <label>Notes (optional)</label>
+      <input type="text" id="modalNotes" class="modal-input" placeholder="e.g. Chapter 5 revision"/>
+    </div>
+    <div class="modal-footer">
+      <button class="cancel-btn" id="cancelModal">Cancel</button>
+      <button class="save-btn" id="saveSession">Save Session</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
